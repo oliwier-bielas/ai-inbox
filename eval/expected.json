@@ -1,0 +1,110 @@
+[
+    {
+        "id": 1,
+        "subject": "Invoice #GZ-2026-1187 for your GTA VI pre-order",
+        "category": "",
+        "priority": ""
+    },
+    {
+        "id": 2,
+        "subject": "GTA VI night this weekend?",
+        "category": "",
+        "priority": ""
+    },
+    {
+        "id": 3,
+        "subject": "Black Week: 30% off GTA VI merch and accessories",
+        "category": "",
+        "priority": ""
+    },
+    {
+        "id": 4,
+        "subject": "URGENT: our mentoring call moved to tomorrow 9:00",
+        "category": "",
+        "priority": ""
+    },
+    {
+        "id": 5,
+        "subject": "Payment failed for your GPU instance",
+        "category": "",
+        "priority": ""
+    },
+    {
+        "id": 6,
+        "subject": "Invitation: online meetup on RAG in production",
+        "category": "",
+        "priority": ""
+    },
+    {
+        "id": 7,
+        "subject": "LLM Weekly #142: new open-weight models and agent frameworks",
+        "category": "",
+        "priority": ""
+    },
+    {
+        "id": 8,
+        "subject": "Did you see the new GTA VI trailer??",
+        "category": "",
+        "priority": ""
+    },
+    {
+        "id": 9,
+        "subject": "Last chance: 50% off the AI Engineer course",
+        "category": "",
+        "priority": ""
+    },
+    {
+        "id": 10,
+        "subject": "Can you help me with my CV?",
+        "category": "",
+        "priority": ""
+    },
+    {
+        "id": 11,
+        "subject": "CRITICAL: payment API returning 500 errors",
+        "category": "",
+        "priority": ""
+    },
+    {
+        "id": 12,
+        "subject": "PR #318 waiting for your review",
+        "category": "",
+        "priority": ""
+    },
+    {
+        "id": 13,
+        "subject": "1:1 meeting on Monday",
+        "category": "",
+        "priority": ""
+    },
+    {
+        "id": 14,
+        "subject": "Sprint planning moved to Thursday 10:00",
+        "category": "",
+        "priority": ""
+    },
+    {
+        "id": 15,
+        "subject": "Your vacation request has been approved",
+        "category": "",
+        "priority": ""
+    },
+    {
+        "id": 16,
+        "subject": "Your password expires in 2 days",
+        "category": "",
+        "priority": ""
+    },
+    {
+        "id": 17,
+        "subject": "Please submit your B2B invoice for November",
+        "category": "",
+        "priority": ""
+    },
+    {
+        "id": 18,
+        "subject": "Planned maintenance: staging environment on Saturday",
+        "category": "",
+        "priority": ""
+    }
+]

@@ -1,3 +1,7 @@
+> [!CAUTION]
+> All emails are assumed to be received on **Monday, 30 November 2026**.
+> Relative and absolute deadlines are counted from this date.
+
 ## Labeling guidelines
 
 One email gets exactly one category and one priority. **Reference date:** "today" is the day the email was received, so "tomorrow" or "by Friday" is counted from that day.
