@@ -63,7 +63,7 @@ def evaluate(
     return evaluation
 
 
-def save_evaluation(eval: Evaluation) -> None:
+def save_evaluation_json(eval: Evaluation) -> None:
     destination_path: Path = Path(__file__).parent / "results"
     destination_path.mkdir(parents=True, exist_ok=True)
     model_name = eval.model.replace(":", "-")
@@ -73,6 +73,19 @@ def save_evaluation(eval: Evaluation) -> None:
         / f"{eval.created_at:%Y-%m-%d_%H-%M}_{model_name}_{change_name}.json"
     )
     path.write_text(eval.model_dump_json(indent=2), encoding="utf-8")
+
+
+def save_evaluation_md(eval: Evaluation) -> None:
+    destination_path: Path = Path(__file__).parent / "results" / "RESULTS.md"
+    category = f"{eval.category_correct}/{eval.total} ({eval.category_correct / eval.total:.0%})"
+    priority = f"{eval.priority_correct}/{eval.total} ({eval.priority_correct / eval.total:.0%})"
+    row = (
+        f"| {eval.created_at:%Y-%m-%d} | {eval.model} | {eval.change} "
+        f"| {category} | {priority} |\n"
+    )
+
+    with open(destination_path, "a", encoding="utf-8") as file:
+        file.write(row)
 
 
 def parse_args() -> argparse.Namespace:
@@ -88,7 +101,8 @@ def main():
 
     evaluation: Evaluation = evaluate(labels, labels_by_ai, args)
 
-    save_evaluation(evaluation)
+    save_evaluation_json(evaluation)
+    save_evaluation_md(evaluation)
 
 
 if __name__ == "__main__":
