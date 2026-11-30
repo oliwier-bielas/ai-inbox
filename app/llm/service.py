@@ -32,7 +32,7 @@ class LLMService:
                             },
                         },
                         temperature=0,
-                        max_tokens=500,
+                        max_tokens=3500,
                     )
                     .choices[0]
                     .message.content
