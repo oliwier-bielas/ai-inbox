@@ -5,6 +5,7 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 
+from app.analysis.prompts import SYSTEM_PROMPT
 from app.analysis.schemas import EmailAnalysisRead
 from app.analysis.service import analysis_service
 from app.config import settings
@@ -57,6 +58,7 @@ def evaluate(
         category_correct=0,
         priority_correct=0,
         failed=0,
+        system_prompt=SYSTEM_PROMPT,
         mistakes=[],
     )
 

@@ -28,4 +28,5 @@ class Evaluation(BaseModel):
     category_correct: int
     priority_correct: int
     failed: int
+    system_prompt: str
     mistakes: list[Mistake]
