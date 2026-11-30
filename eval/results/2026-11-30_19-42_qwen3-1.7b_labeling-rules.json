@@ -1,0 +1,75 @@
+{
+  "created_at": "2026-11-30T19:42:22.890470",
+  "model": "qwen3:1.7b",
+  "change": "labeling-rules",
+  "total": 18,
+  "category_correct": 17,
+  "priority_correct": 10,
+  "failed": 0,
+  "system_prompt": "You are an assistant that analyzes a single email.\n\nReturn a JSON object with:\n- category: one of\n  - \"invoice\": billing and payments, including invoices to pay, payment confirmations, failed or declined payments, and requests to submit your own invoice.\n    Examples: hotel booking invoice, gym membership payment declined, reminder to upload your monthly contractor invoice.\n  - \"meeting\": an event with a specific date or time that the recipient is expected to attend, online or in person. This includes invitations waiting for confirmation, rescheduled meetings and social events.\n    Examples: dentist appointment on Friday at 10:00, team retro moved to Tuesday, webinar invitation for 12 March, birthday dinner on Sunday.\n  - \"promotion\": the main purpose is a purchase or saving opportunity, such as discounts, sales, promo codes or limited-time offers.\n    Examples: 20% off running shoes, Black Friday sale on headphones, free shipping code valid this week.\n  - \"other\": everything else, including content newsletters without an offer, alerts, account and service notices, and personal messages without an event.\n    Examples: product update newsletter, server downtime alert, two-factor authentication enabled, friend asking for a book recommendation.\n\n- priority: one of\n  - \"high\": action needed within 3 days, or a critical problem regardless of the deadline.\n    Examples: job interview tomorrow, card payment failed, website is down.\n  - \"medium\": action needed within 4 to 12 days.\n    Examples: rent due next week, RSVP by next Friday, documents needed before a trip in 10 days.\n  - \"low\": action needed in more than 12 days, or no action needed.\n    Examples: ads and newsletters, receipt for an already paid order, information-only notices.\n\n- summary: one sentence, max 150 characters.",
+  "mistakes": [
+    {
+      "id": 1,
+      "subject": "Invoice #GZ-2026-1187 for your GTA VI pre-order",
+      "field": "priority",
+      "expected": "medium",
+      "predicted": "high"
+    },
+    {
+      "id": 2,
+      "subject": "GTA VI night this weekend?",
+      "field": "priority",
+      "expected": "high",
+      "predicted": "medium"
+    },
+    {
+      "id": 3,
+      "subject": "Black Week: 30% off GTA VI merch and accessories",
+      "field": "priority",
+      "expected": "low",
+      "predicted": "high"
+    },
+    {
+      "id": 8,
+      "subject": "Did you see the new GTA VI trailer??",
+      "field": "category",
+      "expected": "other",
+      "predicted": "promotion"
+    },
+    {
+      "id": 9,
+      "subject": "Last chance: 50% off the AI Engineer course",
+      "field": "priority",
+      "expected": "low",
+      "predicted": "high"
+    },
+    {
+      "id": 14,
+      "subject": "Sprint planning moved to Thursday 10:00",
+      "field": "priority",
+      "expected": "high",
+      "predicted": "medium"
+    },
+    {
+      "id": 15,
+      "subject": "Your vacation request has been approved",
+      "field": "priority",
+      "expected": "low",
+      "predicted": "medium"
+    },
+    {
+      "id": 17,
+      "subject": "Please submit your B2B invoice for November",
+      "field": "priority",
+      "expected": "high",
+      "predicted": "low"
+    },
+    {
+      "id": 18,
+      "subject": "Planned maintenance: staging environment on Saturday",
+      "field": "priority",
+      "expected": "low",
+      "predicted": "high"
+    }
+  ]
+}
