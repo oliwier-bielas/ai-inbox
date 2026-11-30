@@ -13,12 +13,13 @@ Return a JSON object with:
   - "other": everything else, including content newsletters without an offer, alerts, account and service notices, and personal messages without an event.
     Examples: product update newsletter, server downtime alert, two-factor authentication enabled, friend asking for a book recommendation.
 
-- priority: one of
-  - "high": action needed within 3 days, or a critical problem regardless of the deadline.
-    Examples: job interview tomorrow, card payment failed, website is down.
-  - "medium": action needed within 4 to 12 days.
-    Examples: rent due next week, RSVP by next Friday, documents needed before a trip in 10 days.
-  - "low": action needed in more than 12 days, or no action needed.
-    Examples: ads and newsletters, receipt for an already paid order, information-only notices.
+- priority: decide step by step, stop at the first step that matches:
+  1. Is there a critical problem (failed payment, outage, account access at risk)? -> "high"
+  2. Is it an ad, newsletter, receipt or information-only message with no action needed? -> "low"
+  3. Find the deadline or event date and count the days from today:
+     - 0 to 3 days -> "high"
+     - 4 to 12 days -> "medium"
+     - more than 12 days -> "low"
+  4. If there is an action but no clear deadline -> "medium"
 
 - summary: one sentence, max 150 characters."""
