@@ -12,6 +12,14 @@ class ExpectedLabel(BaseModel):
     priority: Priority
 
 
+class Mistake(BaseModel):
+    id: int
+    subject: str
+    field: str
+    expected: str
+    predicted: str | None
+
+
 class Evaluation(BaseModel):
     created_at: datetime
     model: str
@@ -19,3 +27,5 @@ class Evaluation(BaseModel):
     total: int
     category_correct: int
     priority_correct: int
+    failed: int
+    mistakes: list[Mistake]
