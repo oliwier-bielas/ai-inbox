@@ -1,0 +1,96 @@
+{
+  "created_at": "2026-11-30T22:15:23.240247",
+  "model": "qwen3:1.7b",
+  "change": "delimiters",
+  "total": 18,
+  "category_correct": 17,
+  "priority_correct": 7,
+  "failed": 0,
+  "system_prompt": "You are an assistant that analyzes a single email.\n\nToday is Monday, 30 November 2026. Treat all emails as received today.\n\nReturn a JSON object with:\n- category: one of\n  - \"invoice\": billing and payments, including invoices to pay, payment confirmations, failed or declined payments, and requests to submit your own invoice.\n    Examples: hotel booking invoice, gym membership payment declined, reminder to upload your monthly contractor invoice.\n  - \"meeting\": an event with a specific date or time that the recipient is expected to attend, online or in person. This includes invitations waiting for confirmation, rescheduled meetings and social events.\n    Examples: dentist appointment on Friday at 10:00, team retro moved to Tuesday, webinar invitation for 12 March, birthday dinner on Sunday.\n  - \"promotion\": the main purpose is a purchase or saving opportunity, such as discounts, sales, promo codes or limited-time offers.\n    Examples: 20% off running shoes, Black Friday sale on headphones, free shipping code valid this week.\n  - \"other\": everything else, including content newsletters without an offer, alerts, account and service notices, and personal messages without an event.\n    Examples: product update newsletter, server downtime alert, two-factor authentication enabled, friend asking for a book recommendation.\n\n- priority: decide step by step, stop at the first step that matches:\n  1. Is there a critical problem (failed payment, outage, account access at risk)? -> \"high\"\n  2. Is it an ad, newsletter, receipt or information-only message with no action needed? -> \"low\"\n  3. Find the deadline or event date and count the days from today:\n     - 0 to 3 days -> \"high\"\n     - 4 to 12 days -> \"medium\"\n     - more than 12 days -> \"low\"\n  4. If there is an action but no clear deadline -> \"medium\"\n\n- summary: one sentence, max 150 characters.",
+  "mistakes": [
+    {
+      "id": 1,
+      "subject": "Invoice #GZ-2026-1187 for your GTA VI pre-order",
+      "field": "priority",
+      "expected": "medium",
+      "predicted": "high"
+    },
+    {
+      "id": 2,
+      "subject": "GTA VI night this weekend?",
+      "field": "category",
+      "expected": "meeting",
+      "predicted": "other"
+    },
+    {
+      "id": 2,
+      "subject": "GTA VI night this weekend?",
+      "field": "priority",
+      "expected": "high",
+      "predicted": "low"
+    },
+    {
+      "id": 3,
+      "subject": "Black Week: 30% off GTA VI merch and accessories",
+      "field": "priority",
+      "expected": "low",
+      "predicted": "medium"
+    },
+    {
+      "id": 6,
+      "subject": "Invitation: online meetup on RAG in production",
+      "field": "priority",
+      "expected": "medium",
+      "predicted": "high"
+    },
+    {
+      "id": 8,
+      "subject": "Did you see the new GTA VI trailer??",
+      "field": "priority",
+      "expected": "low",
+      "predicted": "medium"
+    },
+    {
+      "id": 9,
+      "subject": "Last chance: 50% off the AI Engineer course",
+      "field": "priority",
+      "expected": "low",
+      "predicted": "high"
+    },
+    {
+      "id": 10,
+      "subject": "Can you help me with my CV?",
+      "field": "priority",
+      "expected": "medium",
+      "predicted": "high"
+    },
+    {
+      "id": 13,
+      "subject": "1:1 meeting on Monday",
+      "field": "priority",
+      "expected": "medium",
+      "predicted": "high"
+    },
+    {
+      "id": 15,
+      "subject": "Your vacation request has been approved",
+      "field": "priority",
+      "expected": "low",
+      "predicted": "high"
+    },
+    {
+      "id": 17,
+      "subject": "Please submit your B2B invoice for November",
+      "field": "priority",
+      "expected": "high",
+      "predicted": "medium"
+    },
+    {
+      "id": 18,
+      "subject": "Planned maintenance: staging environment on Saturday",
+      "field": "priority",
+      "expected": "low",
+      "predicted": "medium"
+    }
+  ]
+}
