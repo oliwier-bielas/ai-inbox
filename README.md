@@ -104,31 +104,11 @@ fastapi dev app/main.py
 
 ### Configuration
 
-Variable
-
-Example
-
-Description
-
-`LLM_BASE_URL`
-
-`http://localhost:11434/v1`
-
-OpenAI-compatible API URL
-
-`LLM_API_KEY`
-
-`ollama`
-
-API key (Ollama accepts any value)
-
-`LLM_MODEL`
-
-`qwen3:1.7b`
-
-model name
-
-The app refuses to start if a required variable is missing.
+| Variable | Example | Description |
+| --- | --- | --- |
+| `LLM_BASE_URL` | `http://localhost:11434/v1` | OpenAI-compatible API URL |
+| `LLM_API_KEY` | `ollama` | API key (Ollama accepts any value) |
+| `LLM_MODEL` | `qwen3:1.7b` | model name |
 
 ### Tests
 
