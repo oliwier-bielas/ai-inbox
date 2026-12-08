@@ -1,11 +1,14 @@
+from app.config import settings
+
 from .exceptions import EmailNotFoundError
-from .gmail_source import GmailEmailSource
 from .schemas import EmailRead
-from .source import JSONEmailSource
+from .source.fabric import create_email_source
+from .source.gmail.gmail_source import GmailEmailSource
+from .source.json.json_source import JSONEmailSource
 
 
 class EmailService:
-    def __init__(self, source: JSONEmailSource):
+    def __init__(self, source: JSONEmailSource | GmailEmailSource):
         self._emails: list[EmailRead] = source.load()
 
     def get_all(self) -> list[EmailRead]:
@@ -22,4 +25,4 @@ class EmailService:
         return email
 
 
-emails_service = EmailService(GmailEmailSource())
+emails_service = EmailService(create_email_source(settings.email_source))

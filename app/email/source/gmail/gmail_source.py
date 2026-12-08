@@ -6,16 +6,17 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import Resource, build
 
 from app.config import settings
+from app.email.schemas import EmailRead
 
 from .gmail_parser import extract_body
-from .schemas import EmailRead
 
 
 class GmailEmailSource:
-    def __init__(self):
-        self._source = settings.google_source
-        self._credentials = self.auth()
+    def __init__(self, items: int = 10):
+        self._source: list[str] = settings.google_source
+        self._credentials: Credentials = self.auth()
         self._service: Resource = build("gmail", "v1", credentials=self._credentials)
+        self._items: int = items
 
     def auth(self) -> Credentials:
         credentials: Credentials | None = None
@@ -55,12 +56,12 @@ class GmailEmailSource:
             .execute()
         )
 
-    def load(self, items: int = 10) -> list[EmailRead]:
-        gmail_messages: list[dict] = self._message_list(items)
+    def load(self) -> list[EmailRead]:
+        gmail_messages: list[dict] = self._message_list(self._items)
         emails: list[EmailRead] = []
 
         for index, message_ref in enumerate(gmail_messages, start=1):
-            message = self._get_message(message_ref["id"])
+            message: dict = self._get_message(message_ref["id"])
             emails.append(
                 EmailRead(
                     id=index,

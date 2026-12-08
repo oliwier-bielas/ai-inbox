@@ -6,7 +6,7 @@ from pydantic import ValidationError
 
 from app.config import settings
 
-from .schemas import EmailRead
+from ...schemas import EmailRead
 
 logger: logging.Logger = logging.getLogger(__name__)
 

@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from app.email.source import JSONEmailSource
+from app.email.source.json.json_source import JSONEmailSource
 
 
 def test_load_skips_invalid_emails(test_emails_path: Path) -> None:
