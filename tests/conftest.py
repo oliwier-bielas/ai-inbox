@@ -1,3 +1,7 @@
+import os
+
+os.environ["EMAIL_SOURCE"] = "json"
+
 from collections.abc import Callable
 from pathlib import Path
 from types import SimpleNamespace
@@ -9,7 +13,7 @@ from pydantic import BaseModel
 from app.analysis.schemas import EmailAnalysisLLM
 from app.email.schemas import EmailRead
 from app.email.service import emails_service
-from app.email.source import JSONEmailSource
+from app.email.source.json.json_source import JSONEmailSource
 from app.llm.client import client as llm_client
 from app.llm.service import llm_service
 from app.main import app
