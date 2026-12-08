@@ -1,4 +1,5 @@
 from .exceptions import EmailNotFoundError
+from .gmail_source import GmailEmailSource
 from .schemas import EmailRead
 from .source import JSONEmailSource
 
@@ -21,4 +22,4 @@ class EmailService:
         return email
 
 
-emails_service = EmailService(JSONEmailSource())
+emails_service = EmailService(GmailEmailSource())
