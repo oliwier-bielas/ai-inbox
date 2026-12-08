@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     llm_api_key: str
     llm_model: str
     data_dir: Path = BASE_DIR / "data"
+    google_source: list[str]
 
 
 settings = Settings()
